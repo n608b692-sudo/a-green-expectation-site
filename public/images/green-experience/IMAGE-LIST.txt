@@ -1,0 +1,14 @@
+Add your real photo files in this folder using exactly these names:
+
+hero-pressure-washing.jpg
+driveway-before.jpg
+driveway-after.jpg
+patio-before.jpg
+patio-after.jpg
+sidewalk-before.jpg
+sidewalk-after.jpg
+fence-before.jpg
+fence-after.jpg
+house-washing.jpg
+equipment.jpg
+team-or-owner.jpg
