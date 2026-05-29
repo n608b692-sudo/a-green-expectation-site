@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import {
+  businessDescription,
+  businessName,
+  businessPhoneDisplay,
+  serviceAreas,
+  siteUrl,
+} from "./seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,10 +20,54 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "A Green Expectation | Pressure Washing and Exterior Cleaning in Prosper & Frisco, TX",
-  description:
-    "A Green Expectation is a locally owned North Texas exterior cleaning company offering pressure washing, house washing, patio cleaning, driveway cleaning, and more in Prosper, Frisco, McKinney, Little Elm, The Colony, Plano, and Allen.",
+  metadataBase: new URL(siteUrl),
+  applicationName: businessName,
+  title: {
+    default: "Pressure Washing in Prosper & Frisco, TX | A Green Expectation",
+    template: `%s | ${businessName}`,
+  },
+  description: businessDescription,
+  keywords: [
+    "pressure washing Prosper TX",
+    "pressure washing Frisco TX",
+    "exterior cleaning North Texas",
+    "house washing Prosper",
+    "driveway cleaning Frisco",
+    "patio cleaning McKinney",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Pressure Washing in Prosper & Frisco, TX | A Green Expectation",
+    description: businessDescription,
+    url: "/",
+    siteName: businessName,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Pressure Washing in Prosper & Frisco, TX | A Green Expectation",
+    description: businessDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  category: "local business",
+  other: {
+    "geo.region": "US-TX",
+    "geo.placename": serviceAreas.map((city) => `${city}, TX`).join("; "),
+    "business:contact_data:phone_number": businessPhoneDisplay,
+  },
 };
 
 export default function RootLayout({
