@@ -34,3 +34,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Domain and local SEO launch checklist
+
+- Set `NEXT_PUBLIC_SITE_URL` to the production domain before building, for example `https://agreenexpectation.com`.
+- After the domain is connected and HTTPS is active, verify `/robots.txt`, `/sitemap.xml`, and the homepage canonical URL all use the production domain.
+- Keep the business name, phone number, email, and service areas consistent with Google Business Profile and local directory listings.
+- Replace placeholder photos and sample reviews with real customer-approved assets before promoting the live site.
+- Validate the homepage with Google's Rich Results Test or Schema Markup Validator after deployment to confirm the LocalBusiness JSON-LD is readable.

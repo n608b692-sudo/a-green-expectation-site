@@ -1,4 +1,13 @@
 import MockupImage from "./components/MockupImage";
+import {
+  businessDescription,
+  businessEmail,
+  businessName,
+  businessPhoneDisplay,
+  businessPhoneE164,
+  serviceAreas,
+  siteUrl,
+} from "./seo";
 
 type Service = {
   id: string;
@@ -17,8 +26,6 @@ type Review = {
   city: string;
 };
 
-const businessPhoneDisplay = "(972) 347-2040";
-const businessPhoneE164 = "+19723472040";
 const hasRealPhoneNumber = true;
 const callNowHref = hasRealPhoneNumber ? `tel:${businessPhoneE164}` : "#quote-form";
 
@@ -109,16 +116,6 @@ const pricingItems = [
   "Commercial quotes available",
 ];
 
-const serviceAreas = [
-  "Frisco",
-  "Prosper",
-  "McKinney",
-  "Little Elm",
-  "The Colony",
-  "Plano",
-  "Allen",
-];
-
 const reviews: Review[] = [
   {
     quote:
@@ -139,6 +136,39 @@ const reviews: Review[] = [
     city: "McKinney, TX",
   },
 ];
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "@id": `${siteUrl}/#localbusiness`,
+  name: businessName,
+  url: siteUrl,
+  telephone: businessPhoneE164,
+  email: businessEmail,
+  priceRange: "$$",
+  description: businessDescription,
+  areaServed: serviceAreas.map((city) => ({
+    "@type": "City",
+    name: `${city}, TX`,
+  })),
+  serviceType: services.map((service) => service.name),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Exterior cleaning services",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.name,
+        description: service.description,
+        areaServed: "North Texas",
+        provider: {
+          "@id": `${siteUrl}/#localbusiness`,
+        },
+      },
+    })),
+  },
+};
 
 // Replace these filenames with your real files in: public/images/green-experience/
 const serviceVisuals = [
@@ -229,11 +259,17 @@ function CTAButtons() {
 export default function Home() {
   return (
     <div className="relative overflow-x-clip bg-slate-50 text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="pointer-events-none absolute -top-20 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-emerald-200/50 blur-3xl" />
       <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6 lg:px-8">
           <a href="#" className="text-lg font-extrabold tracking-tight text-slate-950">
-            A Green Expectation
+            {businessName}
           </a>
           <div className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
             <a href="#services" className="transition hover:text-emerald-700">
@@ -641,7 +677,7 @@ export default function Home() {
         <footer className="mt-16 rounded-2xl bg-slate-900 p-8 text-slate-200">
           <div className="grid gap-8 md:grid-cols-4">
             <div>
-              <h2 className="text-xl font-bold text-white">A Green Expectation</h2>
+              <h2 className="text-xl font-bold text-white">{businessName}</h2>
               <p className="mt-2 text-sm text-slate-300">
                 Premium exterior cleaning services for North Texas homes and
                 businesses.
